@@ -155,6 +155,26 @@ st.markdown("""
 with st.sidebar:
     st.markdown("## Paramètres")
 
+    st.markdown("#### Type de photo")
+    mode = st.radio(
+        "Mode de détourage",
+        options=["fond_uni", "photo_reelle"],
+        format_func=lambda x: {
+            "fond_uni": "Fond uni (blanc/gris)",
+            "photo_reelle": "Photo réelle (salle, décor...)",
+        }[x],
+        index=0,
+        help="Choisissez selon le type de photo importée. "
+             "'Photo réelle' utilise un modèle IA plus puissant (BiRefNet) "
+             "adapté aux arrière-plans complexes.",
+    )
+    edge_cleanup = st.checkbox(
+        "Nettoyage des bords",
+        value=True,
+        help="Supprime les halos et pixels fantômes sur les contours.",
+    )
+
+    st.markdown("---")
     st.markdown("#### Taille & Position")
     product_scale = st.slider(
         "Taille du produit",
@@ -246,6 +266,8 @@ if uploaded_file is not None:
             shadow_intensity=shadow_intensity,
             reflection=reflection,
             output_format=output_format,
+            mode=mode,
+            edge_cleanup=edge_cleanup,
         )
 
     with col_result:
